@@ -1,37 +1,14 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import Hero from "../components/sections/Hero.astro";
-import Statement from "../components/sections/Statement.astro";
-import MediaPanel from "../components/sections/MediaPanel.astro";
-import Services from "../components/sections/Services.astro";
-import Split from "../components/sections/Split.astro";
-import Process from "../components/sections/Process.astro";
-import FinalCta from "../components/sections/FinalCta.astro";
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/blog/PostList.astro';
+import { getPosts } from '../utils/posts';
+
+const posts = await getPosts();
 ---
 
-<BaseLayout>
-  <div class="hero-wrap">
-    <Hero />
-    <Statement />
+<BaseLayout title="Season Highlights">
+  <div class="mx-auto max-w-reading px-4 py-12 sm:py-16">
+    <h1 class="text-primary text-[2.1rem] font-light tracking-tight">Season Highlights</h1>
+    <div class="mt-8"><PostList posts={posts} /></div>
   </div>
-  <MediaPanel />
-  <Services />
-  <Split />
-  <Process />
-  <FinalCta />
 </BaseLayout>
-
-<style>
-  /* The hero starts under the fixed header (the page's top padding is taken back here). On wide
-     screens it is sticky inside this wrapper, so the statement block slides up over it. */
-  .hero-wrap {
-    position: relative;
-    margin-top: calc(-1 * var(--header-h));
-  }
-  @media (min-width: 1001px) {
-    .hero-wrap :global(.hero) {
-      position: sticky;
-      top: 0;
-    }
-  }
-</style>

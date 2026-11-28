@@ -1,25 +1,50 @@
-/** Public-facing PNW Rhinos club information. Add contact and match details when confirmed. */
-export const SITE = {
-  name: "PNW Rhinos",
-  shortName: "PNW",
-  tagline: "Cricket in the Pacific Northwest",
-  description: "PNW Rhinos is a cricket team bringing people together through the game in the Pacific Northwest.",
-  url: "https://www.pnwrhinos.com",
-  lang: "en",
-  locale: "en_US",
-  areaServed: "Pacific Northwest",
-  social: [] as { label: string; href: string }[],
-  theme: { accent: "#2563eb", accentText: "#ffffff" },
-  formgong: {
-    accessKey: "fk_your_access_key",
-    endpoint: "https://formgong.com/submit",
-    subject: "Message for PNW Rhinos",
-  },
-  nav: [
-    { label: "About", href: "/about/" },
-    { label: "History", href: "/about/#history" },
-    { label: "Members", href: "/about/#members" },
-    { label: "Contact", href: "/contact/" },
-  ],
-  cta: { label: "Get in touch", href: "/contact/#enquiry" },
+// src/config.ts — single entry point for site settings. Every site-specific value lives here; never hardcode them in components.
+import defaultOgImage from './assets/og-default.png';
+
+export const site = {
+  name: 'PNW Rhinos',
+  description: 'A minimal, typography-first Astro theme.',
+  url: 'https://www.inkledge.com',
+  locale: 'en', // 'en' | 'ko' | 'hu' — UI strings come from src/i18n/<locale>.ts
+  author: 'PNW Rhinos Cricket Club',
+  defaultOgImage, // 1200×630. A post's heroImage takes precedence
 } as const;
+
+export const nav = {
+  header: [
+    { label: 'About', href: '/about' },
+    { label: 'Members', href: '/members' },
+    { label: 'Contact', href: '/contact' },
+  ],
+  social: [
+    { label: 'GitHub', href: 'https://github.com/shivapbhusal', icon: 'lucide:github' },
+    // Icons are Lucide names (https://lucide.dev/icons), e.g. { label: 'Mastodon', href: '…', icon: 'lucide:at-sign' }
+  ],
+} as const;
+
+export const seo = {
+  titleTemplate: '%s · PNW Rhinos',
+  twitterHandle: '',
+  jsonLd: { type: 'Organization' as 'Person' | 'Organization', name: site.author },
+};
+
+export const blog = {
+  postsPerPage: 10,
+  dropCap: true,
+};
+
+// Forms post to static-friendly services. With an empty value the form still renders but won't submit.
+export const forms = {
+  web3formsKey: '', // /contact — access key from https://web3forms.com
+  newsletter: {
+    action: '', // subscribe URL that accepts a single `email` field
+  },
+};
+
+export const analytics = {
+  provider: null as null | 'plausible' | 'ga4' | 'umami',
+  id: '',
+  // Self-hosted Plausible or Umami: the origin serving the script, no trailing slash.
+  // Empty means the hosted service. GA4 ignores it.
+  host: '',
+};

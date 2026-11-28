@@ -1,0 +1,21 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Pagination from '../../components/blog/Pagination.astro';
+import PostList from '../../components/blog/PostList.astro';
+import { blog } from '../../config';
+import { getPosts } from '../../utils/posts';
+
+export const getStaticPaths = (async ({ paginate }) =>
+  paginate(await getPosts(), { pageSize: blog.postsPerPage })) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+---
+
+<BaseLayout title="Posts" description="Community updates and cricket publications.">
+  <div class="mx-auto max-w-reading px-4 py-12 sm:py-16">
+    <h1 class="text-5xl font-light tracking-tight">Posts</h1>
+    <div class="mt-12"><PostList posts={page.data} /></div>
+    <Pagination page={page} />
+  </div>
+</BaseLayout>

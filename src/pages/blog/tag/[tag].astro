@@ -1,0 +1,24 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostList from '../../../components/blog/PostList.astro';
+import { getPosts, tagSlug } from '../../../utils/posts';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  const tags = [...new Set(posts.flatMap((post) => post.data.tags))];
+  return tags.map((tag) => ({
+    params: { tag: tagSlug(tag) },
+    props: { tag, posts: posts.filter((post) => post.data.tags.includes(tag)) },
+  }));
+}) satisfies GetStaticPaths;
+
+const { tag, posts } = Astro.props;
+---
+
+<BaseLayout title={`Tagged ${tag}`}>
+  <div class="mx-auto max-w-reading px-4 py-12 sm:py-16">
+    <h1 class="text-5xl font-light tracking-tight">Tagged {tag}</h1>
+    <div class="mt-12"><PostList posts={posts} /></div>
+  </div>
+</BaseLayout>
