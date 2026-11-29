@@ -13,6 +13,7 @@ export const site = {
 export const nav = {
   header: [
     { label: 'About', href: '/about' },
+    { label: 'Blog', href: '/blog' },
     { label: 'Members', href: '/members' },
     { label: 'Contact', href: '/contact' },
   ],
