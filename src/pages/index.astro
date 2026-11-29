@@ -1,14 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PostList from '../components/blog/PostList.astro';
-import { getPosts } from '../utils/posts';
+import PhotoGallery from '../components/sections/PhotoGallery.astro';
+import febLaurels from '../assets/photos/2026/feb_2026_laurels.png';
+import augHaikukatha from '../assets/photos/2026/aug_2026_haikukatha.png';
+import octCattails from '../assets/photos/2026/oct_2026_cattails.png';
+import octChrysanthemum from '../assets/photos/2026/oct_2026_chrysanthemum.png';
+import octTendrils from '../assets/photos/2026/oct_2026_tendrils.jpeg';
 
-const posts = await getPosts();
+const photos = [
+  { label: 'Laurels', image: febLaurels, alt: 'Laurels in February 2026' },
+  { label: 'Haiku Katha', image: augHaikukatha, alt: 'Haiku Katha in August 2026' },
+  { label: 'Cattails', image: octCattails, alt: 'Cattails in October 2026' },
+  { label: 'Chrysanthemum', image: octChrysanthemum, alt: 'Chrysanthemum in October 2026' },
+  { label: 'Tendrils', image: octTendrils, alt: 'Tendrils in October 2026' },
+];
 ---
 
-<BaseLayout title="Season Highlights">
-  <div class="mx-auto max-w-reading px-4 py-12 sm:py-16">
-    <h1 class="text-primary text-[2.1rem] font-light tracking-tight">Season Highlights</h1>
-    <div class="mt-8"><PostList posts={posts} /></div>
-  </div>
+<BaseLayout title="Highlights">
+  <PhotoGallery title="Highlights" items={photos} />
 </BaseLayout>
