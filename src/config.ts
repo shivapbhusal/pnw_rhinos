@@ -27,6 +27,11 @@ export const nav = {
       href: 'https://www.youtube.com/@EverestWarriors',
       icon: 'lucide:youtube',
     },
+    {
+      label: 'Instagram',
+      href: 'https://www.instagram.com/everest_warriors2024/',
+      icon: 'lucide:instagram',
+    },
     // Icons are Lucide names (https://lucide.dev/icons), e.g. { label: 'Mastodon', href: '…', icon: 'lucide:at-sign' }
   ],
 } as const;
