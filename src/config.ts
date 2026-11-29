@@ -6,7 +6,7 @@ export const site = {
   description: 'A minimal, typography-first Astro theme.',
   url: 'https://www.inkledge.com',
   locale: 'en', // 'en' | 'ko' | 'hu' — UI strings come from src/i18n/<locale>.ts
-  author: 'PNW Rhinos Cricket Club',
+  author: 'PNW Rhinos',
   defaultOgImage, // 1200×630. A post's heroImage takes precedence
 } as const;
 
@@ -17,7 +17,16 @@ export const nav = {
     { label: 'Contact', href: '/contact' },
   ],
   social: [
-    { label: 'GitHub', href: 'https://github.com/shivapbhusal', icon: 'lucide:github' },
+    {
+      label: 'Facebook',
+      href: 'https://www.facebook.com/p/Everest-Warriors-61557209922474/',
+      icon: 'lucide:facebook',
+    },
+    {
+      label: 'YouTube',
+      href: 'https://www.youtube.com/@EverestWarriors',
+      icon: 'lucide:youtube',
+    },
     // Icons are Lucide names (https://lucide.dev/icons), e.g. { label: 'Mastodon', href: '…', icon: 'lucide:at-sign' }
   ],
 } as const;
