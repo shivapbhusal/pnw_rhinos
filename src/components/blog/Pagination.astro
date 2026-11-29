@@ -1,0 +1,16 @@
+---
+import type { Page } from 'astro';
+import type { Post } from '../../utils/posts';
+
+interface Props {
+  page: Page<Post>;
+}
+const { page } = Astro.props;
+---
+
+{(page.url.prev || page.url.next) && (
+  <nav class="mt-10 flex justify-between font-sans text-sm" aria-label="Pagination">
+    {page.url.prev ? <a href={page.url.prev}>Newer</a> : <span></span>}
+    {page.url.next ? <a href={page.url.next}>Older</a> : <span></span>}
+  </nav>
+)}

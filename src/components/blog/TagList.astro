@@ -1,0 +1,14 @@
+---
+import { tagHref } from '../../utils/posts';
+
+interface Props {
+  tags: string[];
+}
+const { tags } = Astro.props;
+---
+
+<ul class="flex flex-wrap gap-3 font-sans text-sm">
+  {tags.map((tag) => (
+    <li><a class="text-muted no-underline" href={tagHref(tag)}>#{tag}</a></li>
+  ))}
+</ul>
