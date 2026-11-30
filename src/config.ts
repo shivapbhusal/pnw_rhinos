@@ -14,7 +14,7 @@ export const nav = {
   header: [
     { label: 'About', href: '/about' },
     { label: 'Blog', href: '/blog' },
-    { label: 'Members', href: '/members' },
+    { label: 'Players', href: '/players' },
     { label: 'Contact', href: '/contact' },
   ],
   social: [
