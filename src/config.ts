@@ -50,7 +50,7 @@ export const blog = {
 
 // Forms post to static-friendly services. With an empty value the form still renders but won't submit.
 export const forms = {
-  web3formsKey: '', // /contact — access key from https://web3forms.com
+  web3formsKey: 'fe5fa97f-ef81-4c85-9a1d-9c4b8a1d88a7', // /contact — access key from https://web3forms.com
   newsletter: {
     action: '', // subscribe URL that accepts a single `email` field
   },
